@@ -2,6 +2,13 @@
 
 Toutes les versions sont téléchargeables depuis la page [Releases](https://github.com/collet-david-pro/TravailArbreGene/releases) du dépôt.
 
+## 1.1.4 — 2026-12-04
+
+### Seconde surprise
+
+- 🎖️ **Mode militaire** : si une personne du dossier a pour prénom « Fusil » (peu importe les majuscules, les accents, les espaces autour ou le reste de la fiche), l'application passe en tenue de camouflage : fond camouflage, police pochoir, kaki, olive et laiton, bandeau à rayures de signalisation, fenêtres tamponnées « Confidentiel », et la silhouette d'un fusil en fond, à 30 % d'opacité. Comme pour la licorne, le changement est purement visuel : il ne touche ni les données, ni les PDF, ni les images exportées. Si une « Licorne » et un « Fusil » sont dans le même dossier, la licorne l'emporte.
+- Image du fusil : « SVT-40 rifle silhouette.svg », [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:SVT-40_rifle_silhouette.svg), domaine public (CC0). Elle est intégrée au fichier : l'outil reste 100 % hors ligne.
+
 ## 1.1.3 — 2026-12-04
 
 ### Surprise
