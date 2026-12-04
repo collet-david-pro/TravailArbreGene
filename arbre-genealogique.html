@@ -1382,6 +1382,9 @@ function dessiner(g,lay,o){
     if(o.pastilles)pastilles(gn,p,n);
     gn.appendChild(s('text',{x:n.x,y:n.y+40,'text-anchor':'middle',class:'t-nom'},tronque(Core.nomAffiche(p,o.anon),20)));
     var age=libAge(p),lg=age?(p.statutVital?age.split(' · '):[age]):[],yy=n.y+54;
+    /* date de naissance à côté de l'âge (retirée des documents anonymisés) */
+    var dn=(!p.statutVital&&p.dateNaissance&&!o.anon)?Core.dateFr(p.dateNaissance):'';
+    if(dn){if(lg.length&&lg[0]!=='†')lg[0]=lg[0]+' · '+dn;else lg[0]=(lg[0]?lg[0]+' ':'')+dn;}
     lg.forEach(function(t){gn.appendChild(s('text',{x:n.x,y:yy,'text-anchor':'middle',class:'t-age'},t));yy+=14;});
     if(!lg.length)yy+=14;
     if(p.profession&&!p.inconnu)gn.appendChild(s('text',{x:n.x,y:yy,'text-anchor':'middle',class:'t-pro'},tronque(p.profession,24)));

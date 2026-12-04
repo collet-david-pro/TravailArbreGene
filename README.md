@@ -40,7 +40,7 @@ Comprendre une situation familiale (divorces, familles recomposées, demi-frère
 - **Foyers et relations** : qui vit avec qui, en couleur ; relations (proche, conflit, rupture, violence…) en icônes.
 - **Vue centrée** : pour les grandes familles, seules les personnes proches de l'élève restent affichées.
 - **Documents** : PDF A4 ou A3 avec logo et légende, image PNG ou SVG, synthèse texte prête à copier dans un rapport.
-- **Anonymisation** : initiales à la place des noms ; notes, établissement et logo retirés.
+- **Anonymisation** : initiales à la place des noms ; dates de naissance, notes, établissement et logo retirés.
 - **Confidentialité** : aucune connexion, aucun stockage dans le navigateur ; chaque famille est un fichier que vous gardez.
 
 <!-- /hub:fonctionnalites -->
@@ -132,6 +132,7 @@ Aucune installation : l'outil est un simple fichier HTML.
 |---|---|
 | 🌳 **Arbre automatique** | Disposition par générations. Les frères et sœurs sont classés par âge (aîné à gauche), chaque couple a sa propre ligne, et les familles recomposées sont lisibles. Aucun trait d'union ne passe derrière une autre personne. |
 | 🧭 **Placement d'un enfant à plusieurs familles** | Tous les traits restent dessinés, chacun avec son style. Vous choisissez sous quels parents l'enfant est placé : automatique (parents adoptifs s'il y en a), biologiques, adoptifs, famille d'accueil, beaux-parents ou entre tous. |
+| 🎂 **Âge et date de naissance** | Sous chaque personne : son âge et, si elle est renseignée, sa date de naissance (« 14 ans · 04/03/2012 »). |
 | 🗺️ **Légende intégrée** | Un cartouche sur l'arbre ne liste que les symboles réellement utilisés. |
 | 🎯 **Vue centrée** | Pour les grandes familles : seules les personnes proches de l'élève restent affichées (profondeur 1 à 4). |
 | 🔍 **Zoom et déplacement** | Molette ou boutons + / − / recentrer. |
@@ -184,7 +185,7 @@ Les liens sont **calculés**, jamais saisis deux fois. Exemple : si « Léa est 
 
 **Synthèse** : un texte rédigé, centré sur l'élève. Il donne sa scolarité, son foyer, ses parents et leur situation de couple, ses beaux-parents, sa fratrie (frères et sœurs, demi-frères et demi-sœurs), ses grands-parents, l'autorité parentale, sa résidence, la mesure en cours et ses relations significatives. Le texte reste modifiable avant d'être copié.
 
-**Anonymisation** : les noms sont remplacés par des initiales. Les notes, le nom de l'établissement, le logo, le nom des foyers et les précisions libres sont retirés.
+**Anonymisation** : les noms sont remplacés par des initiales. Les dates de naissance, les notes, le nom de l'établissement, le logo, le nom des foyers et les précisions libres sont retirés.
 
 ## Sauvegarde et partage
 
