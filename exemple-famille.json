@@ -480,5 +480,119 @@
       "vers": "p8",
       "libelle": "Meilleur ami"
     }
-  ]
+  ],
+  "carte": {
+    "active": false,
+    "lieux": [
+      {
+        "id": "L1",
+        "adresse": "Place du Marché Couvert",
+        "codePostal": "02300",
+        "commune": "Chauny",
+        "lat": 49.61237,
+        "lon": 3.220082,
+        "score": 0.96,
+        "position": "auto",
+        "masque": false,
+        "foyer": "h1"
+      },
+      {
+        "id": "L2",
+        "adresse": "Boulevard Gambetta",
+        "codePostal": "02300",
+        "commune": "Chauny",
+        "lat": 49.613448,
+        "lon": 3.221718,
+        "score": 0.97,
+        "position": "auto",
+        "masque": false,
+        "foyer": "h2"
+      },
+      {
+        "id": "L3",
+        "adresse": "Place Paul Doumer",
+        "codePostal": "02700",
+        "commune": "Tergnier",
+        "lat": 49.65547,
+        "lon": 3.29195,
+        "score": 0.95,
+        "position": "auto",
+        "masque": false,
+        "foyer": null
+      }
+    ],
+    "affectations": [
+      {
+        "personne": "p3",
+        "lieu": "L1",
+        "type": "principal"
+      },
+      {
+        "personne": "p5",
+        "lieu": "L1",
+        "type": "principal"
+      },
+      {
+        "personne": "p8",
+        "lieu": "L1",
+        "type": "principal"
+      },
+      {
+        "personne": "p9",
+        "lieu": "L1",
+        "type": "principal"
+      },
+      {
+        "personne": "p10",
+        "lieu": "L1",
+        "type": "principal"
+      },
+      {
+        "personne": "p15",
+        "lieu": "L1",
+        "type": "principal"
+      },
+      {
+        "personne": "p4",
+        "lieu": "L2",
+        "type": "principal"
+      },
+      {
+        "personne": "p6",
+        "lieu": "L2",
+        "type": "principal"
+      },
+      {
+        "personne": "p11",
+        "lieu": "L2",
+        "type": "principal"
+      },
+      {
+        "personne": "p16",
+        "lieu": "L2",
+        "type": "principal"
+      },
+      {
+        "personne": "p2",
+        "lieu": "L3",
+        "type": "principal"
+      },
+      {
+        "personne": "p8",
+        "lieu": "L2",
+        "type": "secondaire"
+      }
+    ],
+    "pseudos": [],
+    "prochain": 1,
+    "reference": {
+      "libelle": "Mairie",
+      "adresse": "Place de l'Hôtel de Ville",
+      "codePostal": "02300",
+      "commune": "Chauny",
+      "lat": 49.615418,
+      "lon": 3.21876
+    },
+    "relations": false
+  }
 }

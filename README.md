@@ -1,7 +1,7 @@
 # Arbre généalogique et génogramme
 
 <!-- hub:accroche -->
-Dessiner le génogramme d'un élève hors ligne, pour les infirmières scolaires et les assistantes sociales.
+Dessiner le génogramme d'un élève dans le navigateur, sans serveur, pour les infirmières scolaires et les assistantes sociales.
 <!-- /hub:accroche -->
 
 <p align="center">
@@ -9,16 +9,16 @@ Dessiner le génogramme d'un élève hors ligne, pour les infirmières scolaires
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/hors%20ligne-100%25-34495e" alt="100 % hors ligne">
+  <img src="https://img.shields.io/badge/sans%20serveur-un%20seul%20fichier-34495e" alt="Sans serveur, un seul fichier">
   <img src="https://img.shields.io/badge/RGPD-aucune%20donn%C3%A9e%20transmise-34495e" alt="RGPD : aucune donnée transmise">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-34495e" alt="Licence MIT"></a>
 </p>
 
 ![Arbre d'une famille recomposée dans TravailArbreGene (exemple fictif)](docs/captures/arbre.png)
 
-**TravailArbreGene** produit des arbres généalogiques et des génogrammes professionnels, 100 % hors ligne, dans un seul fichier HTML. Il est pensé pour les infirmières scolaires, les assistantes sociales et tous les professionnels de l'accompagnement.
+**TravailArbreGene** produit des arbres généalogiques et des génogrammes professionnels dans un seul fichier HTML, sans serveur ni installation. Il est pensé pour les infirmières scolaires, les assistantes sociales et tous les professionnels de l'accompagnement.
 
-> 🔒 **Aucune donnée ne quitte votre ordinateur.** Pas de compte, pas de serveur, pas de connexion Internet. Un double-clic sur le fichier, et c'est parti.
+> 🔒 **Les données restent sur votre ordinateur.** Pas de compte, pas de serveur. L'arbre fonctionne sans Internet. Seule la **carte des lieux de vie**, une option, se connecte au site de l'IGN : elle n'envoie que des adresses, jamais un nom.
 
 ## Le problème
 
@@ -40,8 +40,9 @@ Comprendre une situation familiale (divorces, familles recomposées, demi-frère
 - **Foyers et relations** : qui vit avec qui, en couleur ; relations (proche, conflit, rupture, violence…) en icônes.
 - **Vue centrée** : pour les grandes familles, seules les personnes proches de l'élève restent affichées.
 - **Documents** : PDF A4 ou A3 avec logo et légende, image PNG ou SVG, synthèse texte prête à copier dans un rapport.
-- **Anonymisation** : initiales à la place des noms ; dates de naissance, notes, établissement et logo retirés.
-- **Confidentialité** : aucune connexion, aucun stockage dans le navigateur ; chaque famille est un fichier que vous gardez.
+- **Carte des lieux de vie** (option) : où vit chaque personne du dossier, sur le plan IGN. La carte est anonyme (« Lieu 1 : Personne 1, Personne 4 ») ; seul l'arbre fait le lien avec les noms. Utile aussi pour les dossiers non familiaux (amitiés, harcèlement).
+- **Anonymisation** : initiales, ou pseudonymes de la carte, à la place des noms ; dates de naissance, notes, établissement et logo retirés.
+- **Confidentialité** : aucun stockage dans le navigateur ; chaque famille est un fichier que vous gardez. Seule la carte se connecte, à l'IGN uniquement.
 
 <!-- /hub:fonctionnalites -->
 
@@ -54,7 +55,9 @@ Comprendre une situation familiale (divorces, familles recomposées, demi-frère
 - **SVG** : le dessin de l'arbre, net à toutes les tailles ; export PNG par canvas.
 - **Impression du navigateur** : la mise en page PDF (`@media print`, `@page`).
 - **Fichiers JSON** : un fichier par famille, lisible et documenté.
-- **Content-Security-Policy** : une règle intégrée au fichier qui interdit au navigateur toute connexion sortante.
+- **Leaflet** et **Leaflet.markercluster** : l'affichage de la carte, intégrés au fichier (rien n'est téléchargé).
+- **Plan IGN et géocodage IGN** (Géoplateforme) : le fond de carte et la recherche de position des adresses, gratuits et sans clé.
+- **Content-Security-Policy** : une règle intégrée au fichier qui bloque toute connexion, sauf vers le site de l'IGN pour la carte.
 
 <!-- /hub:stack -->
 
@@ -138,6 +141,17 @@ Aucune installation : l'outil est un simple fichier HTML.
 | 🔍 **Zoom et déplacement** | Molette ou boutons + / − / recentrer. |
 | ❓ **Tutoriel intégré** | Une aide pas à pas et un **exemple fictif** pour s'entraîner. |
 
+### Carte des lieux de vie (option)
+
+| | |
+|---|---|
+| 🗺️ **Carte anonyme** | À activer dans « Dossier ». Chaque personne reçoit un pseudonyme (« Personne 1 », pastille « P1 » dans l'arbre). La carte montre des lieux numérotés et des pseudonymes, jamais de nom. |
+| 📍 **Lieux de vie** | Adresse d'une personne ou d'un foyer, avec un second lieu en garde alternée. Possibilité de masquer une adresse. |
+| 🎯 **Placement automatique** | Le bouton « Placer » cherche la position des adresses auprès de l'IGN (l'adresse seule est envoyée). Une adresse incertaine passe « à vérifier » au lieu d'être placée au hasard ; on corrige un point en le faisant glisser. |
+| 🔁 **Arbre ↔ carte** | Un clic sur « Personne 3 » ramène à l'arbre ; « Voir sur la carte » dans la fiche fait l'inverse. Les relations peuvent être tracées entre les lieux. |
+| 📤 **Export anonyme** | Image PNG, PDF ou fichier de données, sans aucun nom ni adresse. Les exports anonymisés de l'arbre utilisent les mêmes pseudonymes. |
+| ✂️ **Séparer les données** | Enregistrer une copie sans la carte, exporter la carte seule, ou retirer la carte du dossier. |
+
 ### Documents
 
 | | |
@@ -197,7 +211,9 @@ Le format JSON est lisible et documenté : vos données ne sont jamais prisonni�
 
 ## Confidentialité et RGPD
 
-- **100 % local** : une politique de sécurité (*Content-Security-Policy*) intégrée au fichier **interdit au navigateur toute connexion sortante**, ce qui se vérifie facilement.
+- **Local** : une politique de sécurité (*Content-Security-Policy*) intégrée au fichier **bloque toute connexion sortante, sauf vers le site de l'IGN** (`data.geopf.fr`), ce qui se vérifie facilement.
+- **Carte (option)** : rien ne part tant qu'elle n'est pas activée et ouverte. Ensuite, seules partent vers l'IGN les images du plan et, sur demande (bouton « Placer », avec confirmation), le texte des adresses. Jamais un nom, un pseudonyme ou une autre information du dossier ; jamais une adresse masquée.
+- **Séparation** : la carte ne manipule que des numéros ; la correspondance avec les personnes reste dans l'arbre. Les adresses et les pseudonymes sont rangés dans une section à part du fichier, qu'on peut retirer à tout moment.
 - **Aucun stockage caché** : ni cookie, ni `localStorage`, ni base de données du navigateur. Les données n'existent que dans la page ouverte et dans les fichiers que vous enregistrez vous-même.
 - **Aucun traçage**, aucune statistique, aucune police ou bibliothèque téléchargée.
 - **Anonymisation** des documents transmis à des tiers.
@@ -219,7 +235,8 @@ Le numéro de page du PDF n'apparaît que dans Chrome.
 - **Un seul fichier** : HTML + CSS + JavaScript vanilla, sans framework, sans dépendance et sans étape de compilation.
 - **Dessin** en SVG ; mise en page PDF via `@media print` et `@page` ; export PNG par canvas.
 - **Logique pure** (modèle, moteur de parenté, disposition, synthèse) isolée entre `/* @core-start */` et `/* @core-end */`. Elle est exposée par l'objet `Core`, testable dans Node.
-- **Modèle de données** : `dossier`, `personnes`, `unions`, `filiations`, `groupes` (groupes parentaux), `foyers`, `relations`, `liensLibres`. Types de filiation : `biologique`, `biologique-nr` (sans reconnaissance), `adoptif`, `accueil`, `beau-parent` ; champ `rattachement` d'une personne pour son placement. Les liens « métier » (frère, cousin…) ne sont jamais stockés : ils sont recalculés.
+- **Module carte** : un bloc de script à part (`CarteVue`, `Geocodage`) qui ne reçoit qu'un extrait anonyme (`Core.extraitCarte`) : numéros, coordonnées, couleurs. Il n'a pas accès au dossier.
+- **Modèle de données** : `dossier`, `personnes`, `unions`, `filiations`, `groupes` (groupes parentaux), `foyers`, `relations`, `liensLibres`, et `carte` (facultatif : `lieux`, `affectations`, `pseudos`, `reference`). Types de filiation : `biologique`, `biologique-nr` (sans reconnaissance), `adoptif`, `accueil`, `beau-parent` ; champ `rattachement` d'une personne pour son placement. Les liens « métier » (frère, cousin…) ne sont jamais stockés : ils sont recalculés.
 
 ```text
 arbre-genealogique.html   application complète
@@ -229,6 +246,8 @@ docs/                     logo, bannière et captures d'écran
 ```
 
 ## Licence
+
+**Composants intégrés** : [Leaflet](https://leafletjs.com) 1.9.4 (licence BSD-2) et Leaflet.markercluster 1.5.3 (licence MIT), dont les textes de licence figurent dans le fichier HTML. Fond de carte et géocodage : © IGN, Géoplateforme.
 
 Ce projet est distribué sous **licence [MIT](LICENSE)**, libre et open source. Vous pouvez l'utiliser, le copier, le modifier, le partager et le redistribuer, y compris dans votre structure ou à des fins commerciales. La seule condition est de conserver la mention de copyright et le texte de la licence.
 

@@ -2,6 +2,23 @@
 
 Toutes les versions sont téléchargeables depuis la page [Releases](https://github.com/collet-david-pro/TravailArbreGene/releases) du dépôt.
 
+## 1.2.0 — 2026-12-18
+
+### Carte des lieux de vie (option)
+
+- **Carte anonyme** : à activer dans « Dossier ». Chaque personne reçoit un pseudonyme numéroté (« Personne 1 », pastille « P1 » dans l'arbre). La carte ne montre que des lieux numérotés et des pseudonymes ; seul l'arbre fait le lien avec les noms.
+- **Lieux de vie** : adresse d'une personne ou d'un foyer, second lieu en garde alternée, adresse masquable.
+- **Plan IGN** et **placement automatique** des adresses (géocodage IGN, l'adresse seule est envoyée). Une adresse incertaine passe « à vérifier » ; un point se corrige en le faisant glisser et ne bouge plus ensuite.
+- **Navigation** de la carte vers l'arbre et inversement ; **relations** tracées entre les lieux (option).
+- **Export** de la carte en image PNG, en PDF ou en fichier de données, sans aucun nom.
+- **Exports anonymisés de l'arbre** : avec la carte activée, ils utilisent les mêmes pseudonymes que la carte.
+- **Séparer les données** : copie sans la carte, export de la carte seule, retrait de la carte du dossier.
+
+### Confidentialité
+
+- L'outil n'est plus « 100 % hors ligne » : la carte, et seulement elle, se connecte au site de l'IGN (`data.geopf.fr`). Tout autre site reste bloqué par le navigateur. Sans la carte, rien ne change.
+- Leaflet 1.9.4 (BSD-2) et Leaflet.markercluster 1.5.3 (MIT) sont intégrés au fichier.
+
 ## 1.1.4 — 2026-12-04
 
 ### Seconde surprise
